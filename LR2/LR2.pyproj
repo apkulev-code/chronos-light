@@ -1,0 +1,43 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{BE914ACC-D038-401E-96C0-394ED7352B6D}</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>main.py</StartupFile>
+    <WorkingDirectory>.</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <ChronosPythonEnvironment Condition="'$(ChronosPythonEnvironment)' == ''">..\.venv313\</ChronosPythonEnvironment>
+    <InterpreterId>MSBuild|venv313|$(MSBuildProjectFullPath)</InterpreterId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="constants.py" />
+    <Compile Include="game.py" />
+    <Compile Include="level_files.py" />
+    <Compile Include="main.py" />
+    <Compile Include="maze.py" />
+    <Content Include="light_maze.json" />
+    <Content Include="README.md" />
+    <Content Include="screenshots\menu.png" />
+    <Content Include="screenshots\finish.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Interpreter Include="$(ChronosPythonEnvironment)">
+      <Id>venv313</Id>
+      <Version>3.13</Version>
+      <Description>Python 3.13 (.venv313, Pygame)</Description>
+      <InterpreterPath>Scripts\python.exe</InterpreterPath>
+      <WindowsInterpreterPath>Scripts\pythonw.exe</WindowsInterpreterPath>
+      <LibraryPath>Lib\</LibraryPath>
+      <PathEnvironmentVariable>PYTHONPATH</PathEnvironmentVariable>
+      <Architecture>x64</Architecture>
+    </Interpreter>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="screenshots\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+  <Target Name="CoreCompile">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="&quot;$(ChronosPythonEnvironment)Scripts\python.exe&quot; -m compileall -q -x __pycache__ ." />
+  </Target>
+</Project>

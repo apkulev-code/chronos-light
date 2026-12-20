@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор аномальных стен · ЛР №6</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/crud.js"></script>
+</head>
+<body>
+<main>
+  <header><div><p>Лабораторная №6 · Вариант 18</p><h1>Редактор аномальных стен</h1></div><a href="../LR5/">Игровой виджет →</a></header>
+  <section class="panel" aria-labelledby="create-title">
+    <h2 id="create-title">Новый тип стены</h2>
+    <form id="create" novalidate>
+      <label>Название <input name="name" maxlength="50" required placeholder="Например, Медленная"><small data-error="name"></small></label>
+      <label>Скорость, кл/с <input name="speed" type="number" min="0.1" max="10" step="any" required placeholder="1.2"><small data-error="speed"></small></label>
+      <label>Направление <select name="direction" required><option value="horizontal">Горизонталь</option><option value="vertical">Вертикаль</option></select><small data-error="direction"></small></label>
+      <label>Интервал, мс <input name="intervalMs" type="number" min="100" max="10000" step="1" required placeholder="900"><small data-error="intervalMs"></small></label>
+      <button class="primary" type="submit">Добавить стену</button>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="collection-title">
+    <div class="toolbar">
+      <h2 id="collection-title">Типы стен <span id="count"></span></h2>
+      <label>Скорость от, кл/с <input id="filter" type="number" min="0" max="10" step="any" inputmode="decimal" placeholder="Любая"></label>
+      <button id="export" type="button">Экспорт JSON</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Название</th><th scope="col">Скорость, кл/с</th><th scope="col">Направление</th><th scope="col">Интервал, мс</th><th scope="col">Действия</th></tr></thead>
+        <tbody id="walls"></tbody>
+      </table>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

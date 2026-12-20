@@ -1,0 +1,21 @@
+:root{color-scheme:dark;background:#131c2c;color:#f4f7ff;font:16px "Segoe UI",sans-serif;--panel:#1b293f;--line:#40536e;--muted:#b0c1d7;--mint:#a7e8d0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top left,#263d55,#131c2c 60%)}
+main{max-width:1120px;margin:auto;padding:42px 24px}
+header,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header p{margin:0;color:var(--muted);font-size:.85rem}h1{font-size:clamp(2rem,5vw,3.05rem);letter-spacing:-.04em;margin:4px 0 20px}
+a{color:var(--mint);text-underline-offset:4px}h2{font-size:1.2rem;margin:0 0 13px} .toolbar h2{margin:0 auto 0 0}
+.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+form{display:grid;grid-template-columns:minmax(160px,1.4fr) repeat(3,minmax(115px,1fr)) auto;align-items:start;gap:10px}
+label{display:grid;gap:4px;color:var(--muted);font-size:.84rem}
+input,select,button{font:inherit;color:inherit;background:#121e31;border:1px solid #516584;border-radius:6px;padding:8px;max-width:100%}
+input,select{width:100%;min-width:0;color:#f4f7ff}form button{align-self:start;margin-top:20px}
+button{cursor:pointer;background:#2a415c}button:hover{background:#395775}button.primary{background:#a7e8d0;color:#102d2b;border-color:#a7e8d0;font-weight:650}
+button.danger{color:#ffd4d1}small[data-error],.row-error{color:#ffbcb6;min-height:1.1em}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.toolbar label{display:flex;align-items:center}.toolbar input{width:90px}
+.scroll{overflow:auto;margin-top:11px}table{border-collapse:collapse;width:100%;min-width:680px;text-align:left}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px}th{color:var(--muted);font-size:.84rem}td:first-child{max-width:220px;overflow-wrap:anywhere}
+td.actions{white-space:nowrap}td.actions button{margin-right:3px;font-size:.8rem}
+td.empty{text-align:center;padding:28px 14px;color:var(--muted)}#status{color:var(--mint);min-height:1.2em;margin:10px 0 0}
+#count{color:var(--muted);font-size:.86rem;margin-left:4px}
+@media(max-width:870px){form{grid-template-columns:1fr 1fr}form button{margin-top:0}}
+@media(max-width:480px){main{padding:16px 10px}.panel{padding:12px}form{grid-template-columns:1fr}}

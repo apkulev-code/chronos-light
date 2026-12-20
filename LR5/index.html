@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Световой лабиринт · ЛР №5</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/widget.js"></script>
+</head>
+<body>
+  <main>
+    <header><div><p class="course">Лабораторная №5 · Вариант 18</p><h1>Световой лабиринт</h1></div>
+      <a href="../LR6/">Редактор стен →</a></header>
+    <div class="stats" aria-label="Показатели">
+      <div>Время<strong id="timer">0,0 с</strong></div>
+      <div>Блокировки<strong id="blocks">0</strong></div>
+      <div>Стены в луче<strong id="frozen">0</strong></div>
+      <div>Выход<strong id="exit">—</strong></div>
+    </div>
+    <div class="stage">
+      <canvas id="maze" width="800" height="560" tabindex="0" aria-label="Игровое поле"></canvas>
+      <div id="result" class="result" hidden><div><h2 id="result-title"></h2><p id="result-detail"></p><button data-scenario="restart">Начать заново</button></div></div>
+    </div>
+    <div class="controls">
+      <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> — движение · Мышь — фонарь</p>
+      <div><button data-scenario="demo">Показать остановку стены</button> <button data-scenario="restart">Перезапуск</button></div>
+    </div>
+    <p id="status" role="status">Загрузка карты…</p>
+  </main>
+</body>
+</html>

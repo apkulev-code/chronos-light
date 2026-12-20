@@ -1,0 +1,1 @@
+{"name":"chronos-light-core","private":true,"type":"module","scripts":{"test":"node selftest.js"}}
